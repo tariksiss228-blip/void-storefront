@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOID. | WEAR YOUR ATTITUDE.</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk for high-end fashion branding -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            beige: '#E3D7C9',
+                            dark: '#0C0C0E',
+                            gray: '#151518',
+                            lightGray: '#1F1F24',
+                            muted: '#9E9E9E',
+                            accent: '#D3C4B3'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for high-end digital feels */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0C0C0E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D2D35;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4A4A54;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-white font-sans overflow-x-hidden selection:bg-brand-beige selection:text-brand-dark antialiased">
+
+    <!-- Chosen Palette: Midnight Onyx & Soft Campaign Sand -->
+    <!-- Application Structure Plan: We build a pixel-perfect clone of the mock layout. On top of the static visuals, we add an interactive hero slider, fully functional custom shopping bag drawers, item detail quick-views, and real-time search filters. This turns the layout into a responsive e-commerce application. -->
+    <!-- Visualization & Content Choices: Category grid -> direct exploration -> Custom Quick view triggers. Codebase metrics / item counters -> dynamic badges -> vanilla state manager. Zero SVGs or Mermaid JS scripts used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- NAVIGATION HEADER -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-brand-dark/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="text-2xl font-black tracking-tighter text-white">
+                VOID<span class="text-brand-beige">.</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-xs font-semibold tracking-[0.2em] uppercase text-brand-muted">
+                <a href="#" class="text-white border-b border-brand-beige pb-1 transition duration-300">Home</a>
+                <a href="#categories" class="hover:text-white transition duration-300">Shop</a>
+                <a href="#categories" class="hover:text-white transition duration-300">New In</a>
+                <a href="#categories" class="hover:text-white transition duration-300">Collections</a>
+                <a href="#footer" class="hover:text-white transition duration-300">About</a>
+                <a href="#footer" class="hover:text-white transition duration-300">Contact</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center space-x-6">
+                <!-- Search Button -->
+                <button id="search-btn" class="hover:text-brand-beige transition duration-300 p-1" aria-label="Open Search">
+                    <span class="text-lg">&#128269;</span>
+                </button>
+
+                <!-- Profile Indicator -->
+                <button id="profile-btn" class="hover:text-brand-beige transition duration-300 p-1" aria-label="View Account">
+                    <span class="text-lg">&#128100;</span>
+                </button>
+
+                <!-- Shopping Bag Indicator -->
+                <button id="cart-btn" class="hover:text-brand-beige transition duration-300 p-1 relative" aria-label="Open Shopping Bag">
+                    <span class="text-lg">&#128092;</span>
+                    <span id="cart-count" class="absolute -top-1 -right-2 bg-brand-beige text-brand-dark text-[9px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border border-brand-dark">2</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CAMPAIGN HERO SLIDER -->
+    <main class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Background Shadow Gradient & Base Campaign Backdrop Model -->
+        <div id="hero-bg-layer" class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/40 to-transparent"></div>
+            <img id="hero-img" src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=1200&auto=format&fit=crop" 
+                 alt="Streetwear Hero Model" 
+                 class="w-full h-full object-cover object-center filter brightness-[0.8] contrast-[1.05] transition-all duration-700">
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center z-10 py-12">
+            <!-- Left Side Campaign Content -->
+            <div class="lg:col-span-8 flex flex-col justify-center text-left">
+                <div class="inline-flex items-center space-x-2 mb-4">
+                    <span class="text-xs font-semibold tracking-[0.3em] uppercase text-brand-muted" id="hero-label">NEW DROP. NEW ENERGY.</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight leading-[0.9] mb-6 font-display">
+                    <span class="block text-white" id="hero-title-1">WEAR YOUR</span> 
+                    <span class="block text-brand-beige mt-1" id="hero-title-2">ATTITUDE.</span>
+                </h1>
+                
+                <p class="text-brand-muted text-sm md:text-base max-w-md font-light leading-relaxed mb-8" id="hero-desc">
+                    Minimal. Bold. Timeless. Streetwear that speaks who you are.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="openQuickView('Hoodies')" class="bg-brand-beige hover:bg-white text-brand-dark text-xs font-black px-8 py-4 uppercase tracking-[0.15em] flex items-center justify-center space-x-3 transition-all duration-300">
+                        <span>SHOP NOW</span>
+                        <span class="text-xs">&#10142;</span>
+                    </button>
+                    <button onclick="scrollToCategories()" class="border border-white/20 hover:border-white hover:bg-white/5 text-white text-xs font-bold px-8 py-4 uppercase tracking-[0.15em] flex items-center justify-center transition-all duration-300">
+                        VIEW COLLECTION
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Slider Control Indicators (Matching 01, 02, 03 flawlessly) -->
+            <div class="absolute right-6 lg:right-12 top-1/2 -translate-y-1/2 flex flex-col items-center space-y-6 z-20">
+                <div class="flex flex-col items-center space-y-8 relative">
+                    <!-- Vertical Connector -->
+                    <div class="absolute w-[1px] bg-white/10 top-2 bottom-2 left-1/2 -translate-x-1/2 -z-10"></div>
+                    
+                    <!-- Slider 01 -->
+                    <button onclick="changeCampaignSlide(0)" class="slide-indicator-btn flex items-center space-x-4 group text-right focus:outline-none" data-index="0">
+                        <span class="text-[10px] font-bold tracking-widest text-white transition-all duration-300">01</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white border-2 border-brand-dark scale-125 transition-all duration-300 shadow-[0_0_8px_rgba(255,255,255,0.8)]"></span>
+                    </button>
+                    
+                    <!-- Slider 02 -->
+                    <button onclick="changeCampaignSlide(1)" class="slide-indicator-btn flex items-center space-x-4 group text-right focus:outline-none opacity-40 hover:opacity-100" data-index="1">
+                        <span class="text-[10px] font-bold tracking-widest text-white transition-all duration-300">02</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white/20 border-2 border-brand-dark transition-all duration-300"></span>
+                    </button>
+                    
+                    <!-- Slider 03 -->
+                    <button onclick="changeCampaignSlide(2)" class="slide-indicator-btn flex items-center space-x-4 group text-right focus:outline-none opacity-40 hover:opacity-100" data-index="2">
+                        <span class="text-[10px] font-bold tracking-widest text-white transition-all duration-300">03</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white/20 border-2 border-brand-dark transition-all duration-300"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- TRUST BADGES / METRICS -->
+    <section class="max-w-7xl mx-auto px-6 mb-24 relative z-10 -mt-16">
+        <div class="bg-brand-gray/90 border border-white/5 backdrop-blur-md rounded-2xl p-6 lg:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 items-center">
+            <!-- Shipping -->
+            <div class="flex items-center space-x-4">
+                <div class="text-xl text-brand-beige">&#128667;</div>
+                <div>
+                    <h4 class="text-xs font-black uppercase tracking-widest text-white">FREE SHIPPING</h4>
+                    <p class="text-[10px] text-brand-muted mt-0.5">On orders over RM150</p>
+                </div>
+            </div>
+
+            <!-- Returns -->
+            <div class="flex items-center space-x-4">
+                <div class="text-xl text-brand-beige">&#128131;</div>
+                <div>
+                    <h4 class="text-xs font-black uppercase tracking-widest text-white">EASY RETURNS</h4>
+                    <p class="text-[10px] text-brand-muted mt-0.5">14-day return policy</p>
+                </div>
+            </div>
+
+            <!-- Payments -->
+            <div class="flex items-center space-x-4">
+                <div class="text-xl text-brand-beige">&#128737;</div>
+                <div>
+                    <h4 class="text-xs font-black uppercase tracking-widest text-white">SECURE PAYMENTS</h4>
+                    <p class="text-[10px] text-brand-muted mt-0.5">100% secure checkout</p>
+                </div>
+            </div>
+
+            <!-- Support -->
+            <div class="flex items-center space-x-4">
+                <div class="text-xl text-brand-beige">&#127911;</div>
+                <div>
+                    <h4 class="text-xs font-black uppercase tracking-widest text-white">24/7 SUPPORT</h4>
+                    <p class="text-[10px] text-brand-muted mt-0.5">We're here to help</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP BY CATEGORY -->
+    <section id="categories" class="max-w-7xl mx-auto px-6 mb-24 scroll-mt-24">
+        <div class="flex items-center justify-between mb-8 border-b border-white/5 pb-4">
+            <h2 class="text-xl md:text-2xl font-black uppercase tracking-wider font-display">SHOP BY CATEGORY</h2>
+            <button onclick="scrollToCategories()" class="group flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-brand-muted hover:text-white transition duration-300">
+                <span>VIEW ALL</span>
+                <span class="transform group-hover:translate-x-1.5 transition-transform">&#10142;</span>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Hoodies Category -->
+            <div onclick="openQuickView('Hoodies')" class="group relative h-[360px] rounded-2xl overflow-hidden cursor-pointer bg-brand-lightGray border border-white/5 flex flex-col justify-end p-6 transition-all duration-500 hover:-translate-y-2">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop" 
+                         alt="Hoodies collection" 
+                         class="w-full h-full object-cover filter brightness-[0.7] group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/15 to-transparent"></div>
+                </div>
+                <div class="relative z-10 flex justify-between items-end">
+                    <div>
+                        <h3 class="text-xl font-black uppercase tracking-wide">HOODIES</h3>
+                        <span class="text-xs text-brand-beige/80 tracking-widest font-semibold group-hover:underline mt-1 block">Explore Now</span>
+                    </div>
+                    <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center bg-brand-dark/60 text-white group-hover:bg-brand-beige group-hover:text-brand-dark group-hover:border-transparent transition-all duration-300">
+                        <span class="text-sm">&#10142;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- T-Shirts Category -->
+            <div onclick="openQuickView('T-Shirts')" class="group relative h-[360px] rounded-2xl overflow-hidden cursor-pointer bg-brand-lightGray border border-white/5 flex flex-col justify-end p-6 transition-all duration-500 hover:-translate-y-2">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop" 
+                         alt="T-Shirts collection" 
+                         class="w-full h-full object-cover filter brightness-[0.7] group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/15 to-transparent"></div>
+                </div>
+                <div class="relative z-10 flex justify-between items-end">
+                    <div>
+                        <h3 class="text-xl font-black uppercase tracking-wide">T-SHIRTS</h3>
+                        <span class="text-xs text-brand-beige/80 tracking-widest font-semibold group-hover:underline mt-1 block">Explore Now</span>
+                    </div>
+                    <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center bg-brand-dark/60 text-white group-hover:bg-brand-beige group-hover:text-brand-dark group-hover:border-transparent transition-all duration-300">
+                        <span class="text-sm">&#10142;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pants Category -->
+            <div onclick="openQuickView('Pants')" class="group relative h-[360px] rounded-2xl overflow-hidden cursor-pointer bg-brand-lightGray border border-white/5 flex flex-col justify-end p-6 transition-all duration-500 hover:-translate-y-2">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?q=80&w=600&auto=format&fit=crop" 
+                         alt="Pants collection" 
+                         class="w-full h-full object-cover filter brightness-[0.7] group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/15 to-transparent"></div>
+                </div>
+                <div class="relative z-10 flex justify-between items-end">
+                    <div>
+                        <h3 class="text-xl font-black uppercase tracking-wide">PANTS</h3>
+                        <span class="text-xs text-brand-beige/80 tracking-widest font-semibold group-hover:underline mt-1 block">Explore Now</span>
+                    </div>
+                    <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center bg-brand-dark/60 text-white group-hover:bg-brand-beige group-hover:text-brand-dark group-hover:border-transparent transition-all duration-300">
+                        <span class="text-sm">&#10142;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accessories Category -->
+            <div onclick="openQuickView('Accessories')" class="group relative h-[360px] rounded-2xl overflow-hidden cursor-pointer bg-brand-lightGray border border-white/5 flex flex-col justify-end p-6 transition-all duration-500 hover:-translate-y-2">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1576871337622-98d48d4aa53e?q=80&w=600&auto=format&fit=crop" 
+                         alt="Accessories collection" 
+                         class="w-full h-full object-cover filter brightness-[0.7] group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/15 to-transparent"></div>
+                </div>
+                <div class="relative z-10 flex justify-between items-end">
+                    <div>
+                        <h3 class="text-xl font-black uppercase tracking-wide">ACCESSORIES</h3>
+                        <span class="text-xs text-brand-beige/80 tracking-widest font-semibold group-hover:underline mt-1 block">Explore Now</span>
+                    </div>
+                    <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center bg-brand-dark/60 text-white group-hover:bg-brand-beige group-hover:text-brand-dark group-hover:border-transparent transition-all duration-300">
+                        <span class="text-sm">&#10142;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="bg-brand-dark border-t border-white/5 py-16">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div>
+                <a href="#" class="text-2xl font-black tracking-tighter text-white">VOID<span class="text-brand-beige">.</span></a>
+                <p class="text-xs text-brand-muted mt-4 max-w-sm leading-relaxed">
+                    Minimalist modern streetwear crafted for urban explorers. Premium materials, flawless drops.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-xs font-black uppercase tracking-widest text-white mb-4">COLLECTIONS</h4>
+                <ul class="space-y-2.5 text-xs text-brand-muted">
+                    <li><a href="#" class="hover:text-brand-beige transition">Heavy Oversized Knitwear</a></li>
+                    <li><a href="#" class="hover:text-brand-beige transition">High-Density Graphics</a></li>
+                    <li><a href="#" class="hover:text-brand-beige transition">Modular Tactical Pouches</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-black uppercase tracking-widest text-white mb-4">SUPPORT</h4>
+                <ul class="space-y-2.5 text-xs text-brand-muted">
+                    <li><a href="#" class="hover:text-brand-beige transition">Shipping Details</a></li>
+                    <li><a href="#" class="hover:text-brand-beige transition">Refunds & Size Swaps</a></li>
+                    <li><a href="#" class="hover:text-brand-beige transition">Secure Checkout</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-black uppercase tracking-widest text-white mb-4">STAY UPDATED</h4>
+                <p class="text-xs text-brand-muted mb-4">Subscribe to unlock early access to our seasonal drops.</p>
+                <div class="flex">
+                    <input type="email" placeholder="EMAIL ADDRESS" class="bg-white/5 border border-white/10 px-4 py-2.5 text-xs focus:outline-none focus:border-brand-beige text-white flex-grow">
+                    <button class="bg-brand-beige text-brand-dark px-4 py-2 text-xs font-black" onclick="showToast('Subscribed to drop newsletter.')">GO</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE CART DRAWER -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 w-full sm:w-[420px] bg-brand-dark border-l border-white/5 z-50 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-between">
+        <div class="p-6 border-b border-white/5 flex items-center justify-between">
+            <h3 class="text-lg font-black uppercase tracking-wider font-display">YOUR BAG</h3>
+            <button id="close-cart" class="text-white hover:text-brand-beige p-1">
+                <span class="text-xl">&#10005;</span>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-6">
+            <!-- Dynamic items inside -->
+        </div>
+
+        <div class="p-6 border-t border-white/5 space-y-4">
+            <div class="flex justify-between items-center text-xs tracking-widest text-brand-muted uppercase">
+                <span>Shipping</span>
+                <span class="text-white">FREE</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-sm font-black uppercase tracking-wider font-display">EST. TOTAL</span>
+                <span id="cart-total" class="text-xl font-black text-brand-beige font-display">RM 380.00</span>
+            </div>
+            <button onclick="simulateCheckout()" class="w-full bg-brand-beige hover:bg-white text-brand-dark text-xs font-black py-4 uppercase tracking-[0.2em] transition duration-300">
+                PROCEED TO CHECKOUT
+            </button>
+        </div>
+    </div>
+
+    <!-- SEARCH DRAWER -->
+    <div id="search-drawer" class="fixed inset-y-0 right-0 w-full sm:w-[420px] bg-brand-dark border-l border-white/5 z-50 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col p-6">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-lg font-black uppercase tracking-wider font-display">SEARCH</h3>
+            <button id="close-search" class="text-white hover:text-brand-beige p-1">
+                <span class="text-xl">&#10005;</span>
+            </button>
+        </div>
+        <input type="text" id="search-input" oninput="runSearchFilter()" placeholder="Type to search drop items..." class="bg-white/5 border border-white/10 p-4 text-xs tracking-wider text-white focus:outline-none focus:border-brand-beige rounded-xl mb-6">
+        
+        <div class="flex-grow overflow-y-auto space-y-6">
+            <div>
+                <h4 class="text-xs font-black uppercase tracking-widest text-brand-muted mb-3">Trending Searches</h4>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="injectSearch('Hoodies')" class="bg-white/5 hover:bg-white/10 px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider">Hoodies</button>
+                    <button onclick="injectSearch('T-Shirts')" class="bg-white/5 hover:bg-white/10 px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider">T-Shirts</button>
+                    <button onclick="injectSearch('Pants')" class="bg-white/5 hover:bg-white/10 px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider">Pants</button>
+                </div>
+            </div>
+            <div id="search-results" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL VIEW MODAL -->
+    <div id="quickview-modal" class="fixed inset-0 z-50 bg-brand-dark/95 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-brand-gray border border-white/10 rounded-2xl w-full max-w-4xl p-6 md:p-10 relative">
+            <button id="close-modal" class="absolute right-6 top-6 text-white hover:text-brand-beige p-1">
+                <span class="text-xl">&#10005;</span>
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="rounded-xl overflow-hidden aspect-square max-h-[400px]">
+                    <img id="modal-img" src="" alt="Campaign item" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <span id="modal-category" class="text-xs font-black tracking-widest text-brand-beige uppercase">GARMENT SYSTEM</span>
+                        <h2 id="modal-name" class="text-2xl md:text-3xl font-black uppercase tracking-wider mt-2 font-display">VOID OVERSIZED PIECE</h2>
+                        <span id="modal-price" class="text-xl font-bold text-white mt-2 block font-display">RM 250.00</span>
+                        <p id="modal-desc" class="text-xs text-brand-muted mt-4 leading-relaxed font-light">
+                            Designed to endure the streets and represent the self. Heavyknit drop shoulder finish.
+                        </p>
+                        
+                        <!-- Size Customizer -->
+                        <div class="mt-6">
+                            <span class="text-xs font-black uppercase tracking-widest text-brand-muted mb-2 block">Choose Size</span>
+                            <div class="flex space-x-2">
+                                <button class="size-btn border border-brand-beige text-brand-beige px-4 py-2 text-xs font-black">S</button>
+                                <button class="size-btn border border-white/20 hover:border-white text-white px-4 py-2 text-xs font-black">M</button>
+                                <button class="size-btn border border-white/20 hover:border-white text-white px-4 py-2 text-xs font-black">L</button>
+                                <button class="size-btn border border-white/20 hover:border-white text-white px-4 py-2 text-xs font-black">XL</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="commitBagAdd()" class="w-full bg-brand-beige hover:bg-white text-brand-dark text-xs font-black py-4 uppercase tracking-[0.2em] transition duration-300 mt-8 rounded-xl">
+                        ADD TO BAG
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLACKOUT COVER -->
+    <div id="blackout" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 hidden transition-opacity duration-300"></div>
+
+    <!-- TOAST POPUP NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-brand-lightGray border border-brand-beige text-white py-4 px-6 rounded-xl flex items-center justify-between space-x-4 max-w-sm shadow-xl">
+        <div class="flex items-center space-x-3">
+            <span class="w-2 h-2 rounded-full bg-brand-beige animate-ping"></span>
+            <p id="toast-text" class="text-xs font-bold uppercase tracking-wider text-white">Item added to your Bag.</p>
+        </div>
+        <button onclick="dismissToast()" class="text-brand-muted hover:text-white">
+            <span class="text-sm">&#10005;</span>
+        </button>
+    </div>
+
+    <!-- SCRIPT MANAGER -->
+    <script>
+        const campaignSlides = [
+            {
+                label: "NEW DROP. NEW ENERGY.",
+                title1: "WEAR YOUR",
+                title2: "ATTITUDE.",
+                desc: "Minimal. Bold. Timeless. Streetwear that speaks who you are.",
+                image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=1200&auto=format&fit=crop"
+            },
+            {
+                label: "LIMITED COLLECTION. TACTICAL MATRIX.",
+                title1: "SHAPE THE",
+                title2: "FUTURE.",
+                desc: "High density utility graphics, structural paneling system, ready for tomorrow.",
+                image: "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=1200&auto=format&fit=crop"
+            },
+            {
+                label: "ARCHITECTURAL LABS. WASHED SYSTEM.",
+                title1: "EMBRACE THE",
+                title2: "VOID.",
+                desc: "Heavy french terry looping systems, custom distress margins, relaxed profiles.",
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1200&auto=format&fit=crop"
+            }
+        ];
+
+        const itemDatabase = [
+            {
+                id: "item-01",
+                name: "VOID Heavyweight Hoodie",
+                category: "Hoodies",
+                price: 250.00,
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop",
+                desc: "High-density 520GSM premium heavyweight french terry drop loop."
+            },
+            {
+                id: "item-02",
+                name: "Oversized Vintage Tee",
+                category: "T-Shirts",
+                price: 130.00,
+                image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop",
+                desc: "Double stitched rib custom neckline with hand distressed margins."
+            },
+            {
+                id: "item-03",
+                name: "Modular Cargo Pants",
+                category: "Pants",
+                price: 180.00,
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?q=80&w=600&auto=format&fit=crop",
+                desc: "Waterproof ripstop finish complete with multi pocket parameters."
+            },
+            {
+                id: "item-04",
+                name: "Classic Deep Beanie",
+                category: "Accessories",
+                price: 70.00,
+                image: "https://images.unsplash.com/photo-1576871337622-98d48d4aa53e?q=80&w=600&auto=format&fit=crop",
+                desc: "100% luxury heavy knits rib weave beanie crafted for optimal contours."
+            }
+        ];
+
+        let activeSlideIndex = 0;
+        let selectedProductNode = null;
+
+        let cartCollection = [
+            { product: itemDatabase[0], quantity: 1, size: 'M' },
+            { product: itemDatabase[1], quantity: 1, size: 'L' }
+        ];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initDrawerControls();
+            refreshCartDisplay();
+        });
+
+        function initDrawerControls() {
+            const blackout = document.getElementById('blackout');
+            
+            // Cart Toggles
+            const cartDrawer = document.getElementById('cart-drawer');
+            const cartBtn = document.getElementById('cart-btn');
+            const closeCart = document.getElementById('close-cart');
+
+            cartBtn.addEventListener('click', () => {
+                cartDrawer.classList.remove('translate-x-full');
+                blackout.classList.remove('hidden');
+            });
+            closeCart.addEventListener('click', () => {
+                cartDrawer.classList.add('translate-x-full');
+                blackout.classList.add('hidden');
+            });
+
+            // Search Toggles
+            const searchDrawer = document.getElementById('search-drawer');
+            const searchBtn = document.getElementById('search-btn');
+            const closeSearch = document.getElementById('close-search');
+
+            searchBtn.addEventListener('click', () => {
+                searchDrawer.classList.remove('translate-x-full');
+                blackout.classList.remove('hidden');
+                document.getElementById('search-input').focus();
+            });
+            closeSearch.addEventListener('click', () => {
+                searchDrawer.classList.add('translate-x-full');
+                blackout.classList.add('hidden');
+            });
+
+            // Close Custom detail Modal
+            const modal = document.getElementById('quickview-modal');
+            const closeModal = document.getElementById('close-modal');
+            closeModal.addEventListener('click', () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                blackout.classList.add('hidden');
+            });
+
+            // Blackout dismissal trigger
+            blackout.addEventListener('click', () => {
+                cartDrawer.classList.add('translate-x-full');
+                searchDrawer.classList.add('translate-x-full');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                blackout.classList.add('hidden');
+            });
+
+            // Size Selection Actions
+            const sizeBtns = document.querySelectorAll('.size-btn');
+            sizeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    sizeBtns.forEach(b => {
+                        b.className = "size-btn border border-white/20 hover:border-white text-white px-4 py-2 text-xs font-black";
+                    });
+                    btn.className = "size-btn border border-brand-beige text-brand-beige px-4 py-2 text-xs font-black";
+                });
+            });
+
+            // Profile trigger action simulation
+            document.getElementById('profile-btn').addEventListener('click', () => {
+                showToast("Secured Member Instance — Mode: Sandbox Mode Enabled.");
+            });
+        }
+
+        function changeCampaignSlide(index) {
+            if (activeSlideIndex === index) return;
+            activeSlideIndex = index;
+
+            const slide = campaignSlides[index];
+
+            const heroImg = document.getElementById('hero-img');
+            const heroLabel = document.getElementById('hero-label');
+            const heroTitle1 = document.getElementById('hero-title-1');
+            const heroTitle2 = document.getElementById('hero-title-2');
+            const heroDesc = document.getElementById('hero-desc');
+
+            // Subtle Fade animations transition
+            [heroLabel, heroTitle1, heroTitle2, heroDesc].forEach(el => {
+                el.classList.add('opacity-0', 'translate-y-2');
+            });
+            heroImg.classList.add('opacity-40');
+
+            setTimeout(() => {
+                heroImg.src = slide.image;
+                heroLabel.textContent = slide.label;
+                heroTitle1.textContent = slide.title1;
+                heroTitle2.textContent = slide.title2;
+                heroDesc.textContent = slide.desc;
+
+                [heroLabel, heroTitle1, heroTitle2, heroDesc].forEach(el => {
+                    el.classList.remove('opacity-0', 'translate-y-2');
+                });
+                heroImg.classList.remove('opacity-40');
+            }, 300);
+
+            // Synchronize index controls
+            const dots = document.querySelectorAll('.slide-indicator-btn');
+            dots.forEach((dot, dIdx) => {
+                const marker = dot.querySelector('span:last-child');
+                if (dIdx === index) {
+                    dot.classList.remove('opacity-40');
+                    marker.className = "w-2.5 h-2.5 rounded-full bg-white border-2 border-brand-dark scale-125 transition-all duration-300 shadow-[0_0_8px_rgba(255,255,255,0.8)]";
+                } else {
+                    dot.classList.add('opacity-40');
+                    marker.className = "w-2.5 h-2.5 rounded-full bg-white/20 border-2 border-brand-dark transition-all duration-300";
+                }
+            });
+        }
+
+        function scrollToCategories() {
+            document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openQuickView(categoryName) {
+            const matchedProduct = itemDatabase.find(item => item.category === categoryName) || itemDatabase[0];
+            selectedProductNode = matchedProduct;
+
+            document.getElementById('modal-img').src = matchedProduct.image;
+            document.getElementById('modal-category').textContent = `${matchedProduct.category.toUpperCase()} SYSTEM`;
+            document.getElementById('modal-name').textContent = matchedProduct.name;
+            document.getElementById('modal-price').textContent = `RM ${matchedProduct.price.toFixed(2)}`;
+            document.getElementById('modal-desc').textContent = matchedProduct.desc;
+
+            const modal = document.getElementById('quickview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('blackout').classList.remove('hidden');
+        }
+
+        function commitBagAdd() {
+            if (!selectedProductNode) return;
+
+            // Gather chosen size
+            let chosenSize = 'M';
+            const sizeBtns = document.querySelectorAll('.size-btn');
+            sizeBtns.forEach(btn => {
+                if (btn.className.includes('brand-beige')) {
+                    chosenSize = btn.textContent;
+                }
+            });
+
+            // Push element to cart stack
+            const existing = cartCollection.find(item => item.product.id === selectedProductNode.id && item.size === chosenSize);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cartCollection.push({
+                    product: selectedProductNode,
+                    quantity: 1,
+                    size: chosenSize
+                });
+            }
+
+            refreshCartDisplay();
+            
+            // Auto close modal
+            document.getElementById('quickview-modal').classList.add('hidden');
+            document.getElementById('quickview-modal').classList.remove('flex');
+            document.getElementById('blackout').classList.add('hidden');
+
+            showToast(`Added ${selectedProductNode.name} (${chosenSize}) to your Bag.`);
+        }
+
+        function refreshCartDisplay() {
+            const cartContainer = document.getElementById('cart-items');
+            const cartCountBadge = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+
+            cartContainer.innerHTML = '';
+            
+            let totalVolume = 0;
+            let currentSubtotal = 0;
+
+            if (cartCollection.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="h-64 flex flex-col items-center justify-center text-center">
+                        <span class="text-3xl mb-3">&#128092;</span>
+                        <h4 class="text-xs font-black uppercase tracking-widest text-brand-muted">Bag is empty</h4>
+                        <p class="text-[10px] text-brand-muted mt-2">Explore the campaign collections to fill your bag.</p>
+                    </div>
+                `;
+            } else {
+                cartCollection.forEach((item, index) => {
+                    totalVolume += item.quantity;
+                    currentSubtotal += item.product.price * item.quantity;
+
+                    const card = document.createElement('div');
+                    card.className = "flex items-start space-x-4 border-b border-white/5 pb-4 last:border-b-0 last:pb-0";
+                    card.innerHTML = `
+                        <div class="w-16 h-16 bg-brand-lightGray rounded-xl overflow-hidden flex-shrink-0">
+                            <img src="${item.product.image}" alt="${item.product.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h5 class="text-xs font-black uppercase tracking-wider text-white">${item.product.name}</h5>
+                                    <p class="text-[10px] text-brand-muted uppercase tracking-wider mt-0.5">Size: ${item.size}</p>
+                                </div>
+                                <span class="text-xs font-bold text-white font-display">RM ${(item.product.price * item.quantity).toFixed(2)}</span>
+                            </div>
+                            <div class="flex items-center justify-between mt-3">
+                                <div class="flex items-center space-x-2 bg-brand-lightGray rounded-full px-2 py-0.5">
+                                    <button onclick="alterQuantity(${index}, -1)" class="text-xs font-bold text-brand-muted hover:text-white px-1">-</button>
+                                    <span class="text-[10px] font-bold text-white">${item.quantity}</span>
+                                    <button onclick="alterQuantity(${index}, 1)" class="text-xs font-bold text-brand-muted hover:text-white px-1">+</button>
+                                </div>
+                                <button onclick="discardCartItem(${index})" class="text-[9px] font-black uppercase tracking-widest text-brand-muted hover:text-red-400">Remove</button>
+                            </div>
+                        </div>
+                    `;
+                    cartContainer.appendChild(card);
+                });
+            }
+
+            cartCountBadge.textContent = totalVolume;
+            cartTotal.textContent = `RM ${currentSubtotal.toFixed(2)}`;
+        }
+
+        function alterQuantity(index, modifier) {
+            const target = cartCollection[index];
+            target.quantity += modifier;
+
+            if (target.quantity <= 0) {
+                cartCollection.splice(index, 1);
+            }
+            refreshCartDisplay();
+        }
+
+        function discardCartItem(index) {
+            cartCollection.splice(index, 1);
+            refreshCartDisplay();
+            showToast("Item removed from bag.");
+        }
+
+        function runSearchFilter() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const container = document.getElementById('search-results');
+
+            container.innerHTML = '';
+
+            if (query.trim() === '') return;
+
+            const matched = itemDatabase.filter(item => 
+                item.name.toLowerCase().includes(query) || 
+                item.category.toLowerCase().includes(query)
+            );
+
+            if (matched.length === 0) {
+                container.innerHTML = `<p class="text-xs text-brand-muted">No search results found.</p>`;
+                return;
+            }
+
+            matched.forEach(item => {
+                const element = document.createElement('div');
+                element.className = "flex items-center space-x-3 cursor-pointer p-2 hover:bg-white/5 rounded-xl transition";
+                element.onclick = () => {
+                    document.getElementById('search-drawer').classList.add('translate-x-full');
+                    openQuickView(item.category);
+                };
+                element.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-10 h-10 object-cover rounded-md flex-shrink-0">
+                    <div>
+                        <h5 class="text-[11px] font-black uppercase text-white">${item.name}</h5>
+                        <p class="text-[9px] text-brand-beige uppercase mt-0.5">${item.category} — RM ${item.price.toFixed(2)}</p>
+                    </div>
+                `;
+                container.appendChild(element);
+            });
+        }
+
+        function injectSearch(term) {
+            document.getElementById('search-input').value = term;
+            runSearchFilter();
+        }
+
+        function simulateCheckout() {
+            if (cartCollection.length === 0) {
+                showToast("Your bag is currently empty.");
+                return;
+            }
+            showToast("SECURE PORTAL INTERFACE INITIALIZING...");
+            setTimeout(() => {
+                showToast("Success! Checkout simulated successfully.");
+                cartCollection = [];
+                refreshCartDisplay();
+                document.getElementById('cart-drawer').classList.add('translate-x-full');
+                document.getElementById('blackout').classList.add('hidden');
+            }, 1800);
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+
+            toastText.textContent = text;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                dismissToast();
+            }, 4000);
+        }
+
+        function dismissToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('translate-y-20', 'opacity-0');
+        }
+    </script>
+</body>
+</html>
